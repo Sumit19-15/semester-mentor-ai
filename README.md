@@ -2,6 +2,16 @@
 
 Semester Mentor helps students turn a syllabus into a study plan and keep course materials organized by subject. You can track topics, review previous years’ exam questions, and ask an AI mentor for help while you study.
 
+## Try the demo
+
+Select **Login** on the home page, choose **Fill demo credentials**, then select **Login** to explore the shared account.
+
+| Email | Password |
+| --- | --- |
+| `test@gmail.com` | `test@1234` |
+
+Other visitors can see your chats, uploads, and changes. Use sample data only and leave the login details unchanged.
+
 ## What you can do
 
 - Set up your semester and see your subjects on the dashboard.

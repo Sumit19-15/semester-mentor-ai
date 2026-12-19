@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, Loader2 } from 'lucide-react';
 import api from '../services/api';
 import { useAuthStore } from '../store/authStore';
 import { motion } from 'framer-motion';
@@ -8,12 +8,21 @@ import { motion } from 'framer-motion';
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
   const login = useAuthStore((state) => state.login);
   const navigate = useNavigate();
+
+  const fillDemoAccount = () => {
+    setEmail('test@gmail.com');
+    setPassword('test@1234');
+    setShowPassword(false);
+    setRemember(false);
+    setError('');
+  };
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -85,15 +94,24 @@ export default function LoginPage() {
               <div className="relative">
                 <Lock className="absolute left-stack_md top-1/2 -translate-y-1/2 text-outline w-6 h-6" />
                 <input
-                  className="w-full h-[48px] pl-[48px] pr-stack_md bg-surface-container-lowest border border-surface-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-fixed-dim focus:ring-2 focus:ring-primary-fixed-dim/20 transition-all duration-150"
+                  className="w-full h-[48px] px-[48px] bg-surface-container-lowest border border-surface-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-fixed-dim focus:ring-2 focus:ring-primary-fixed-dim/20 transition-all duration-150"
                   id="password"
+                  autoComplete="current-password"
                   name="password"
                   placeholder="••••••••"
                   required
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+                <button
+                  type="button"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={() => setShowPassword(visible => !visible)}
+                  className="absolute inset-y-0 right-0 w-12 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-primary cursor-pointer"
+                >
+                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                </button>
               </div>
             </div>
 
@@ -120,6 +138,20 @@ export default function LoginPage() {
               {isLoading ? 'Logging in...' : 'Login'}
             </button>
           </form>
+
+          <div className="mt-stack_md text-center">
+            <button
+              type="button"
+              onClick={fillDemoAccount}
+              disabled={isLoading}
+              className="w-full min-h-11 rounded-lg border border-primary font-semibold text-primary hover:bg-primary/5 cursor-pointer disabled:opacity-60"
+            >
+              Fill demo credentials
+            </button>
+            <p className="mt-2 text-sm text-on-surface-variant">
+              This account is shared. Other visitors can see your chats and uploads.
+            </p>
+          </div>
 
           {/* Registration Link */}
           <div className="mt-stack_lg text-center">
