@@ -1,0 +1,23 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok || quit(1)"]
+      interval: 10s
+      start_period: 30s
+      start_interval: 3s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/semester-mentor
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

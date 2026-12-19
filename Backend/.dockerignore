@@ -1,5 +1,7 @@
 node_modules
 .env
+.env.*
+.npmrc
 uploads/
 npm-debug.log
 .DS_Store

@@ -48,11 +48,14 @@ export const parseSubjectsFromCurriculum = async (req, res) => {
 
     let subjectsArray = [];
 
+    console.time("Curriculum-Parsing-Time");
+
     // Check Cache
     const cachedCurriculum = await CurriculumCache.findOne({ hash });
     if (cachedCurriculum) {
-      console.log("🟢 CACHE HIT: Curriculum Index duplicate found! Serving subjects from database instead of using AI.");
+      console.log("CACHE HIT: Curriculum Index duplicate found! Serving subjects from database instead of using AI.");
       subjectsArray = cachedCurriculum.subjects;
+      console.timeEnd("Curriculum-Parsing-Time");
     } else {
       const filePart = {
         inlineData: {
@@ -82,6 +85,8 @@ export const parseSubjectsFromCurriculum = async (req, res) => {
         },
       });
       subjectsArray = JSON.parse(response.text);
+      
+      console.timeEnd("Curriculum-Parsing-Time");
 
       // Save to Cache
       try {

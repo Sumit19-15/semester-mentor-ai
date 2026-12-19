@@ -37,9 +37,11 @@ export const parseTopicsFromSyllabusFile = async ({ filePath, mimeType }) => {
   const hash = crypto.createHash('sha256').update(fileBuffer).digest('hex');
   
   // Check Cache
+  console.time("Syllabus-Parsing-Time");
   const cachedSyllabus = await SyllabusCache.findOne({ hash });
   if (cachedSyllabus) {
     console.log("🟢 CACHE HIT: Syllabus duplicate found! Serving topics from database instead of using AI.");
+    console.timeEnd("Syllabus-Parsing-Time");
     return cachedSyllabus.topics;
   }
 
@@ -163,6 +165,8 @@ Return only valid JSON.
   });
 
   const parsed = JSON.parse(response.text);
+  
+  console.timeEnd("Syllabus-Parsing-Time");
 
   // Save to Cache
   try {

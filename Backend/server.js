@@ -14,7 +14,7 @@ import studyPlanRoutes from "./routes/studyPlanRoutes.js";
 import chatRoutes from "./routes/chatRoutes.js";
 import { startCronJobs } from "./services/cronService.js";
 
-connectDB();
+await connectDB();
 startCronJobs();
 const __dirname = path.resolve();
 

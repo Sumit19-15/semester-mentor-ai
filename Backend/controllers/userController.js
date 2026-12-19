@@ -1,5 +1,6 @@
 import User from "../models/userModel.js";
 import generateToken from "../utils/generateToken.js";
+import TokenBlacklist from "../models/TokenBlacklistModel.js";
 
 export const registerUser = async (req, res) => {
   try {
@@ -161,7 +162,6 @@ export const logoutUser = async (req, res) => {
     }
 
     if (token) {
-      const TokenBlacklist = (await import("../models/TokenBlacklistModel.js")).default;
       await TokenBlacklist.create({ token });
     }
 
