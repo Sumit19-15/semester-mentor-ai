@@ -1,31 +1,5 @@
-# dependencies
-node_modules/
-
-# logs
-logs
-*.log
-npm-debug.log*
-
-# environment variables
-.env
-.env.local
-.env.*.local
-
-# build folders
-dist/
-build/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# editor files
+# Local editor settings
 .vscode/
-.idea/
 
-# coverage reports
-coverage/
-
-# temporary files
-*.tmp
-*.temp
+# Files written by Multer
+/uploads/

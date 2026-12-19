@@ -1,1 +1,43 @@
-node_modules
+# Dependencies, build output and caches
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+.nyc_output/
+.npm/
+.vite/
+.cache/
+.eslintcache
+*.tsbuildinfo
+.vercel/
+
+# Runtime secrets and local settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+*.key
+*.p12
+*.pfx
+
+# Logs and temporary files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.tmp
+*.temp
+
+# Editors and OS metadata
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.sw?
